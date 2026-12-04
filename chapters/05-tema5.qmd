@@ -170,7 +170,35 @@ En concreto, las principales consecuencias de la heterocedasticidad son las sigu
 
 * **Los estimadores MCO siguen siendo insesgados y consistentes, pero dejan de ser eficientes.** La presencia de heterocedasticidad no introduce, por sí misma, un sesgo en los estimadores de los coeficientes. Sin embargo, los estimadores MCO ya no presentan la mínima varianza posible dentro de la clase de estimadores lineales e insesgados. Por tanto, aunque las estimaciones puntuales de los coeficientes sigan siendo válidas, existen otros estimadores que pueden proporcionar estimaciones más precisas.
 
-* **La estimación habitual de la matriz de varianzas-covarianzas de los estimadores MCO deja de ser válida.** Las expresiones utilizadas bajo el supuesto de homocedasticidad para calcular los errores estándar se basan en que la varianza de la perturbación es constante. Cuando este supuesto no se cumple, los errores estándar calculados mediante el procedimiento convencional pueden estar incorrectamente estimados.
+* **La estimación habitual de la matriz de varianzas-covarianzas de los estimadores MCO deja de ser válida.** Las expresiones utilizadas bajo el supuesto de homocedasticidad para calcular los errores estándar se basan en que la varianza de la perturbación es constante. Cuando este supuesto no se cumple, los errores estándar calculados mediante el procedimiento convencional pueden estar incorrectamente estimados. Si partimos de la expresión de la matriz de varianzas covarianzas que se presentó en el tema 2:
+
+$$
+\begin{aligned}
+Var\left(\widehat{\beta}\right)
+&= E\left[
+\left(\widehat{\beta} - E[\widehat{\beta}]\right)
+\left(\widehat{\beta} - E[\widehat{\beta}]\right)^{t}
+\right] \\
+&= E\left[
+\left(\widehat{\beta} - \beta\right)
+\left(\widehat{\beta} - \beta\right)^{t}
+\right] \\
+&= E\left[
+\left(X^{t}X\right)^{-1}X^{t}u
+u^{t}X\left(X^{t}X\right)^{-1}
+\right] \\
+&= \left(X^{t}X\right)^{-1}X^{t}
+E\left[uu^{t}\right]
+X\left(X^{t}X\right)^{-1} \\
+&= \sigma^{2}
+\left(X^{t}X\right)^{-1}X^{t}\OmegaX
+\left(X^{t}X\right)^{-1}.
+\end{aligned}
+$$
+
+donde se ha tenido en cuenta que $\widehat{\beta}$ es insesgado, $\widehat{\beta} - \beta=\left(X^{t}X\right)^{-1}X^{t}u$ y que
+$Var(u) = E\left[uu^{t}\right]= \sigma^{2}\Omega_{n \times n}.
+$$
 
 * **La inferencia estadística puede verse afectada.** Si los errores estándar no están correctamente estimados, los estadísticos utilizados en los contrastes de hipótesis, como los estadísticos $t$ y $F$, pueden no seguir las distribuciones teóricas que se les atribuyen bajo los supuestos habituales. En consecuencia, las decisiones sobre la significación individual de los coeficientes o sobre la significación global del modelo pueden ser incorrectas.
 
@@ -440,7 +468,7 @@ El procedimiento se basa en los siguientes pasos:
 1. Estimar el modelo original por MCO y obtener los residuos $e_i$.
 2. Obtener una medida de la varianza de los residuos ($\tilde{\sigma}^2=e'e/n$).
 3. Construir una regresión auxiliar utilizando los residuos al cuadrado estandarizados ($g_i=\frac{e_i^2}{\tilde{\sigma}^2}$) como variable dependiente y las variables $Z$ como variables explicativas.
-5. Calcular el estadístico experimental: $\Chi_{exp}=SCE/2$ y comparar con el estadístico teórico $\Chi_{k-1}$.
+5. Calcular el estadístico experimental: $\chi_{exp}=SCE/2$ y comparar con el estadístico teórico $\chi_{k-1}$.
 
 En R, el contraste puede realizarse directamente mediante:
 
@@ -782,7 +810,7 @@ En este caso, **los coeficientes estimados no cambian respecto a MCO**. Lo que c
 
 La diferencia entre ambos procedimientos es importante:
 
-* En los **mínimos cuadrados ponderados**, se utiliza una hipótesis concreta sobre la forma de la heteroscedasticidad, en este caso (Var(u_i)=\sigma^2LIQUIDEZ_i^2), y se transforma el modelo.
+* En los **mínimos cuadrados ponderados**, se utiliza una hipótesis concreta sobre la forma de la heteroscedasticidad, en este caso ($Var(u_i)=\sigma^2LIQUIDEZ_i^2$), y se transforma el modelo.
 * Con **errores estándar robustos**, no es necesario especificar la forma de la heteroscedasticidad. Se mantiene el modelo MCO original y se corrige la inferencia estadística.
 
 Por tanto, si se dispone de información suficiente para justificar el esquema de la varianza, los mínimos cuadrados ponderados pueden aprovechar esa información. Si no se conoce adecuadamente la estructura de la heteroscedasticidad, los errores estándar robustos proporcionan una alternativa más flexible para realizar inferencia válida.
